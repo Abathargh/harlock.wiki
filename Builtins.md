@@ -4,51 +4,21 @@ Builtins are divided into two categories:
 - Builtin functions, which are globally available functions.
 - Builtin methods, which are methods callable on instances of the harlock types.
 
-## Table of Contents
 
-- [Builtins](#builtins)
-  - [Table of Contents](#table-of-contents)
-- [Builtin Functions](#builtin-functions)
-  - [hex](#hex)
-  - [from\_hex](#from_hex)
-  - [len](#len)
-  - [set](#set)
-  - [type](#type)
-  - [open](#open)
-  - [save](#save)
-  - [print](#print)
-  - [as\_bytes](#as_bytes)
-  - [contains](#contains)
-  - [hash](#hash)
-- [`array` methods](#array-methods)
-  - [array.map](#arraymap)
-  - [array.pop](#arraypop)
-  - [array.push](#arraypush)
-  - [array.slice](#arrayslice)
-  - [array.reduce](#arrayreduce)
-- [```map``` methods](#map-methods)
-  - [map.set](#mapset)
-  - [map.pop](#mappop)
-- [```set``` methods](#set-methods)
-  - [set.add](#setadd)
-  - [set.remove](#setremove)
-- [```hex``` methods](#hex-methods)
-  - [hex.record](#hexrecord)
-  - [hex.size](#hexsize)
-  - [hex.read\_at](#hexread_at)
-  - [hex.write\_at](#hexwrite_at)
-  - [hex.binary\_size](#hexbinary_size)
-- [```elf``` methods](#elf-methods)
-  - [elf.has\_section](#elfhas_section)
-  - [elf.sections](#elfsections)
-  - [elf.section\_address](#elfsection_address)
-  - [elf.section\_size](#elfsection_size)
-  - [elf.read\_section](#elfread_section)
-  - [elf.write\_section](#elfwrite_section)
-- [```bytes``` methods](#bytes-methods)
-  - [bytes.read\_at](#bytesread_at)
-  - [bytes.write\_at](#byteswrite_at)
+# Table of Contents
 
+| [Builtins](#builtins)  | [`array` methods](#array-methods) | [```map``` methods](#map-methods) | [```set``` methods](#set-methods) | [```Hex File``` methods](#hex-file-methods) | [```Elf File``` methods](#elf-file-methods) | [```Bytes File``` methods](#bytes-file-methods) |
+| ---------------------- | --------------------------------- | --------------------------------- | --------------------------------- | ------------------------------------------- | ------------------------------------------- | ----------------------------------------------- |
+| [hex](#hex)            | [array.push](#arraypush)          | [map.set](#mapset)                | [set.add](#setadd)                | [hex.record](#hexrecord)                    | [elf.has\_section](#elfhas_section)         | [bytes.read\_at](#bytesread_at)                 |
+| [len](#len)            | [array.pop](#arraypop)            | [map.pop](#mappop)                | [set.remove](#setremove)          | [hex.size](#hexsize)                        | [elf.sections](#elfsections)                | [bytes.write\_at](#byteswrite_at)               |
+| [set](#set)            | [array.slice](#arrayslice)        |                                   |                                   | [hex.read\_at](#hexread_at)                 | [elf.section\_address](#elfsection_address) |
+| [type](#type)          | [array.map](#arraymap)            |                                   |                                   | [hex.write\_at](#hexwrite_at)               | [elf.section\_size](#elfsection_size)       |
+| [open](#open)          | [array.reduce](#arrayreduce)      |                                   |                                   | [hex.binary\_size](#hexbinary_size)         | [elf.read\_section](#elfread_section)       |
+| [save](#save)          |                                   |                                   |                                   |                                             | [elf.write\_section](#elfwrite_section)     |
+| [print](#print)        |
+| [as\_bytes](#as_bytes) |
+| [contains](#contains)  |
+| [hash](#hash)          |
 
 # Builtin Functions
 
@@ -236,15 +206,14 @@ Currently supported algorightms are:
 
 # `array` methods
 
-## array.map
+The following is a list of the builtin methods that can be called on instances of the ```array``` builtin type, alongside with their signatures.
+A new array instance can be constructed by using the square braces to list a series of elements, like so:
 
-```array.map(function) -> array```
-
-Returns an array where the nth element is equals to the returned value of the passed function being called with the original array nth element as an input argument.
-
-## array.pop
-```array.pop() -> any```
-Removes the last element from the array and returns it.
+```harlock
+>>> var a = [1, 2, 3, 4]
+>>> a
+[1, 2, 3, 4]
+```
 
 ## array.push
 ```array.push(any) -> array```
@@ -252,10 +221,66 @@ Removes the last element from the array and returns it.
 Adds an element to the tail of the array and returns the new array.
 The original array remains unchanged.
 
+**Usage:**
+
+```harlock
+>>> var arr = [1, 9]
+>>> arr.push(12)
+[1, 9, 12]
+>>> arr
+[1, 9]
+>>> [1, 9].push(12)
+[1, 9, 12]
+```
+
+## array.pop
+```array.pop() -> array```
+Removes the last element from the array and returns a copy of the new array.
+
+**Usage:**
+
+```harlock
+>>> var arr = [10, 2, "test"]
+>>> arr.pop()
+[10, 2]
+>>> arr
+[10, 2, test]
+>>> [10, 2, "test"].pop()
+[10, 2]
+```
+
 ## array.slice
 ```array.slice(int, int) -> array```
 
 Returns a sub-array slicing the original array in the [args[0]:args[1]) interval. This returns a new array and copies each element in the new array. Lists/Maps/Sets/Files are copied as references.
+
+**Usage:**
+
+```harlock
+>>> var arr = [1, 2, 3, 4]
+>>> arr.slice(0, 2)
+[1, 2]
+>>> arr      
+[1, 2, 3, 4]
+>>> [1, 2, 3, 4, 5].slice(1, 3)   
+[2, 3]
+```
+
+## array.map
+
+```array.map(function) -> array```
+
+Applies the passed function to each element of the array and returns a new array with the modified values.
+
+I.e.: ```output[n] = function(input[n])```
+
+
+**Usage:**
+
+```harlock
+>>> [1, 2, 3, 4].map(fun(x) { ret x*2 })
+[2, 4, 6, 8]
+```
 
 ## array.reduce
 
@@ -263,41 +288,170 @@ Returns a sub-array slicing the original array in the [args[0]:args[1]) interval
 
 Applies the passed function to each element of the array; the first argument gets used as the result of the previous iteration. An accumulator init value can be passed as an optional final argument.
 
+**Usage:**
+
+```harlock
+>>> [1, 2, 3, 4].reduce(fun(x, y) { ret x+y })
+10
+>>> [1, 2, 3, 4].reduce(fun(x, y) { ret x+y }, 5)
+15
+```
+ 
 # ```map``` methods
+
+The following is a list of the builtin methods that can be called on instances of the ```map``` builtin type, alongside with their signatures.
+A new map instance can be constructed by using the curly braces to list a series of comma-separated key-value pairs, expressed through a colon, like so:
+
+```harlock
+>>> var m = {"key": "value", 2: 3, "test": 14}
+>>> m
+{2: 3, test: 14, key: value}
+```
 
 ## map.set
 ```map.set(any, any) -> no return```
 
 Adds the (arg[0], arg[1]) key value couple to the map. This mutates the map.
 
+**Usage:**
+
+```harlock
+>>> var m = {"key1": "val1", "key2": 42}
+>>> m
+{key1: val1, key2: 42}
+>>> m.set("key3", 3)
+>>> m
+{key1: val1, key2: 42, key3: 3}
+```
+
 ## map.pop
 ```map.pop(any) -> no return```
 
 Removes the passed key from the map if it exists. This mutates the map.
 
+**Usage:**
+
+```harlock
+>>> var m = {"key1": "val1", "key2": 42}
+>>> m
+{key1: val1, key2: 42}
+>>> m.pop("key2")
+>>> m
+{key1: val1}
+```
+
 # ```set``` methods
+
+The following is a list of the builtin methods that can be called on instances of the ```set``` builtin type, alongside with their signatures.
+A new set instance can be constructed by using the builtin ```set``` function, like so:
+
+```harlock
+>>> var s = set(1, 2, 3)
+>>> s
+set(1, 2, 3)
+```
 
 ## set.add
 ```set.add(any) -> no return```
 
-Adds the element to the set. This mutates the set.
+Adds the element to the set if it is not already in. This mutates the set.
+
+**Usage:**
+
+```harlock
+>>> var s = set(1, 2, 3)
+>>> s
+set(1, 2, 3)
+>>> s.add(1)
+>>> s
+set(1, 2, 3)
+>>> s.add(4)
+>>> s
+set(1, 2, 3, 4)
+```
 
 ## set.remove
 ```set.remove(any) -> no return```
 
-Removes the passed element from the set if it exists. This mutates the set.
+Removes the passed element from the set if it is there. This mutates the set.
 
-# ```hex``` methods
+**Usage:**
+
+```harlock
+>>> var s = set(1, 2, 3)
+>>> s.remove(4)
+>>> s
+set(1, 2, 3)
+>>> s.remove(3)
+>>> s
+set(1, 2)
+```
+
+# ```Hex File``` methods
+
+The following is a list of the builtin methods that can be called on instances of the ```Hex File``` builtin type, alongside with their signatures.
+All the examples listed in this section are based on the output of the avr-gcc compiler, getting fed the following C program:
+
+```c
+int main(void) {
+  for(;;) {
+  }
+}
+```
+
+The complete compilation command is the following:
+
+```
+avr-gcc -o build/small.elf build/src/main.c -std=c11 -Wall -Wextra -Werror -mmcu=atmega644 -DF_CPU=1000000 -Os -DNDEBUG  src/main.c
+avr-objcopy -j .text -j .data -O ihex build/small.elf build/small.hex
+```
+
+A new Hex File instance can be constructed by using the builtin ```open``` function, with the ```hex``` modifier. 
+
+```harlock
+>>> var h = open("small.hex", "hex")
+>>> h
+:100000000C9438000C9442000C9442000C94420072
+:100010000C9442000C9442000C9442000C94420058
+:100020000C9442000C9442000C9442000C94420048
+:100030000C9442000C9442000C9442000C94420038
+:100040000C9442000C9442000C9442000C94420028
+:100050000C9442000C9442000C9442000C94420018
+:100060000C9442000C9442000C9442000C94420008
+:1000700011241FBECFEFD0E1DEBFCDBF0E944400F0
+:0E0080000C9445000C940000FFCFF894FFCFC5
+:00000001FF
+```
+
 
 ## hex.record
 ```hex.record(int) -> string```
 
 Returns the nth record as a string, if it exists and is a valid index, or an error.
 
+**Usage:**
+
+```harlock
+>>> var h = open("small.hex", "hex")
+>>> var rec = h.record(0)
+>>> rec
+:100000000C9438000C9442000C9442000C94420072
+>>> type(rec)
+String
+```
+
 ## hex.size
 ```hex.size(int) -> int```
 
 Returns the size of the file as a number of records it contains.
+
+**Usage:**
+
+```harlock
+>>> var h = open("small.hex", "hex")
+>>> h.size()
+10
+```
 
 ## hex.read_at
 ```hex.read_at(int, int) -> array```
@@ -306,6 +460,18 @@ Attempts to read arg[1] number of bytes starting from arg[0] position.
 This returns an array containing the data that would be found in the
 corresponding .bin file obtained from the hex file as a byte stream.
 
+**Usage:**
+
+```harlock
+>>> var h = open("small.hex", "hex")
+>>> h.read_at(1, 3)
+[148, 56, 0]
+>>> hex(h.read_at(1, 3))
+943800
+>>> h.read_at(1, 3).map(fun(x) { ret hex(x) })
+[0x94, 0x38, 0x00]
+```
+
 ## hex.write_at
 ```hex.write_at(int, array) -> no return```
 
@@ -313,44 +479,150 @@ Attempts to write the contents of the arg[1] byte array to the  arg[0] position.
 
 Call the save() function to make the changes persistent.
 
+**Usage:**
+
+```harlock
+>>> var h = open("small.hex", "hex")
+>>> h.read_at(1, 3).map(fun(x) { ret hex(x) })
+[0x94, 0x38, 0x00]
+>>> h.write_at(1, from_hex("cafe01"))
+>>> h.read_at(1, 3).map(fun(x) { ret hex(x) })
+[0xca, 0xfe, 0x01]
+>>> save(h)
+```
+
 ## hex.binary_size
 ```hex.binary_size(int) -> int```
 
 Returns the size of the file as the actual number of bytes contained in the data section of the data records found within the hex file.
 
-# ```elf``` methods
+**Usage:**
+
+```harlock
+>>> var h = open("small.hex", "hex")
+>>> h.binary_size()
+142
+```
+
+# ```Elf File``` methods
+
+The following is a list of the builtin methods that can be called on instances of the ```Elf File``` builtin type, alongside with their signatures.
+All the examples listed in this section are based on the output of the avr-gcc compiler, getting fed the following C program:
+
+```c
+int data[32] __attribute__((section(".metadata")));
+
+int main(void) {
+  for(;;) {
+  }
+}
+```
+
+The complete compilation command is the following:
+
+```
+avr-gcc -o build/small.elf build/src/main.o -I ./inc -std=c11 -Wall -Wextra -Werror -mmcu=atmega644 -DF_CPU=1000000 -O0 -DDEBUG
+```
+
+A new Hex File instance can be constructed by using the builtin ```open``` function, with the ```elf``` modifier. 
+
+```harlock
+>>> var e = open("small.elf", "elf")
+>>> e
+ElfFile(@small.elf) {
+  Sections: [ .data .metadata .text .comment .note.gnu.avr.deviceinfo .debug_aranges .debug_info .debug_abbrev .debug_line .debug_str .debug_line_str .symtab .strtab .shstrtab ]
+}
+```
 
 ## elf.has_section
 ```elf.has_section(string) -> bool```
 
 Returns whether the elf file contains a section with the passed name or not.
 
+**Usage:**
+
+```harlock
+>>> var e = open("small.elf", "elf")
+>>> e.has_section(".metadata")
+true
+>>> e.has_section(".wrong_name")
+false
+```
+
 ## elf.sections
 ```elf.sections() -> array```
 
 Returns an array containing the section header names as strings.
 
+**Usage:**
+
+```harlock
+>>> var e = open("small.elf", "elf")
+>>> e.sections()
+[, .data, .metadata, .text, .comment, .note.gnu.avr.deviceinfo, .debug_aranges, .debug_info, .debug_abbrev, .debug_line, .debug_str, .debug_line_str, .symtab, .strtab, .shstrtab]
+```
+
 ## elf.section_address
 ```elf.section_address(string) -> int```
 Returns the address of the specified section, if it exists.
+
+**Usage:**
+
+```harlock
+>>> var e = open("small.elf", "elf")
+>>> var addr = e.section_address(".metadata")
+>>> [addr, hex(addr)]
+[8388864, 0x800100]
+```
 
 ## elf.section_size
 ```elf.section_size(string) -> int```
 
 Returns the size of the specified section, if it exists.
 
+**Usage:**
+
+```harlock
+>>> // Note that an int is 16-bit wide in this example, size = 32 * sizeof(int)
+>>> var e = open("small.elf", "elf")
+>>> e.section_size(".metadata")
+64
+```
+
 ## elf.read_section
 ```elf.read_section(string) -> array```
 
 Attempts to read the contents of the specified section, if it exists, and returns it as a byte array.
 
+**Usage:**
+
+```harlock
+>>> var e = open("small.elf", "elf")
+>>> e.read_section(".metadata")
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+```
+
 ## elf.write_section
-```elf.write_section(string, array) -> no return```
+```elf.write_section(string, array, int) -> no return```
 Attempts to write the contents of the arg[1] byte array to the arg[0] section with arg[2] offset. This mutates the elf file object but not the copy on disk.
 
 Call the save() function to make the changes persistent.
 
-# ```bytes``` methods
+**Usage:**
+
+```harlock
+>>> var e = open("small.elf", "elf")
+>>> e.write_section(".metadata", from_hex("cafe01020304"), 0)
+>>> e.read_section(".metadata")
+[202, 254, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+>>> hex(e.read_section(".metadata"))
+cafe0102030400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+>>> save(e)
+```
+
+# ```Bytes File``` methods
+
+The following is a list of the builtin methods that can be called on instances of the ```Bytes File``` builtin type, alongside with their signatures.
 
 ## bytes.read_at
 ```bytes.read_at(int, int) -> array```
@@ -360,8 +632,31 @@ Attempts to read arg[1] number of bytes starting from arg[0] position.
 This returns an array containing the data that would be found in the
 corresponding .bin file obtained from the bytes file as a byte stream.
 
+**Usage:**
+
+```harlock
+>>> var b = open("small.bin", "bytes")
+>>> var data = b.read_at(0, 5)
+>>> [data, hex(data)]
+[[148, 66, 0, 12, 148], 9442000c94]
+```
+
 ## bytes.write_at
 ```bytes.write_at(int, array) -> no return```
+
 Attempts to write the contents of the arg[1] byte array to the  arg[0] position. This mutates the bytes file object but not the copy on disk.
 
 Call the save() function to make the changes persistent.
+
+**Usage:**
+
+```harlock
+>>> var b = open("small.bin", "bytes")
+>>> b.read_at(0, 5)
+[12, 148, 56, 0, 12]
+>>> b.write_at(0, from_hex("cafe010203"))
+>>> b.read_at(0, 5)
+[202, 254, 1, 2, 3]
+>>> hex(b.read_at(0, 5))
+cafe010203
+```
