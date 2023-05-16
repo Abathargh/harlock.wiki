@@ -1,5 +1,3 @@
-# Builtins
-
 Builtins are divided into two categories:
 - Builtin functions, which are globally available functions.
 - Builtin methods, which are methods callable on instances of the harlock types.
