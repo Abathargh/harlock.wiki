@@ -44,9 +44,9 @@ if a * (2 - b) > c {
 
 ## Functions
 
-The harlock language does not offer a way to create custom datatypes. The only way for user to implement blocks that describe  custom behaviour is to define functions.
+The harlock language does not offer a way to create custom datatypes. The only way for users to implement blocks that describe  custom behaviour is to define functions.
 
-A function is an object in and of itself -- harlock has functions as first-class citizens. This means that function can be passed as parameters to other functions or they can be returned from another function.
+A function is an object in and of itself -- harlock has functions as first-class citizens. This means that functions can be passed as parameters to other functions or they can be returned from another function.
 
 In order to create a function, you can use the ```fun``` keyword in the following way: 
 
@@ -61,7 +61,7 @@ var f = fun(x) {
 }
 ```
 
-Notice tha you can use the ```ret``` keyword to return from the function. Using the keyword followed by a value (e.g., ```ret 1```) returns that value to the caller. If not ```ret``` statement is found at the end of a function body, the last value gets returned:
+Notice tha you can use the ```ret``` keyword to return from the function. Using the keyword followed by a value (e.g., ```ret 1```) returns that value to the caller. If no ```ret``` statement is found at the end of a function body, the last value gets returned:
 
 ```harlock
 var inc = func(x) {
