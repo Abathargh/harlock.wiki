@@ -43,21 +43,25 @@ Running ```harlock -help``` reveals how to do it:
 usage: harlock [flags] [filename] [args]
 
 Execute an harlock script or start a REPL session. 
-If the optional filename argument is passed, it must be a valid name for an existing file, 
-the contents of which will be executed. 
+If the optional filename argument is passed, it must 
+be a valid name for an existing file, the contents of 
+which will be executed. 
 
-If a filename is passed, a number of additional args can be passed, that will be available 
-within the instance of the execution. If no file is passed, the interpreter starts in 
-interactive-mode.
+If a filename is passed, a number of additional args can 
+be passed, that will be available within the running 
+application through the args global variable. If no file 
+is passed, the interpreter starts in interactive-mode.
 
 Flags:
   -embed string
-    	embeds the input script into an executable containing the interpreter runtime
+        embed the input script into an executable
+        containing the interpreter runtime, instead 
+        of running the script; this requires a local 
+        go installation
   -help
-    	show this help message
+        show the help message
   -version
-    	prints the version for this build
-
+        print the version for this build
 ```
 
 So you can embed a harlock script into an executable together with the harlock runtime by using the ```embed``` flag:

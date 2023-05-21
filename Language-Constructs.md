@@ -2,6 +2,9 @@
 - [Control statements](#control-statements)
 - [Functions](#functions)
 - [Managing errors (experimental)](#managing-errors-experimental)
+  - [Evaluation errors](#evaluation-errors)
+  - [Runtime errors](#runtime-errors)
+  - [The ```error``` builtin function](#the-error-builtin-function)
   - [The ```try``` keyword](#the-try-keyword)
 
 
@@ -102,12 +105,56 @@ var sum2 = [1, 2, 3].reduce(sum)
 
 ## Managing errors (experimental)
 
-Some builtin functions and methods may return error values.
-Error values are experimentally considered as normal values, and support for them is work in progress.
+There are three kinds of errors in harlock:
+- parsing errors, which raise a non-recoverable error and halt the parsing process.
+- evaluation errors, which raise a non-recoverable error and can appear in valid scripts which have invalid constructs (e.g., type mismatches); this kind of errors halt the evaluation process.
+- runtime errors, which are just values and can be handled from the user. 
+
+Some builtin functions and methods may return runtime errors, and user-created functions can too.
+These errors are experimentally considered as normal values, and support for them is work in progress.
+
+### Evaluation errors
+
+Evaluation error can be thrown in different scenarios:
+
+- When calling builtin functions or methods with the wrong number of input parameters or wrong types.
+- When trying to evaluate prefix/infix expressions with invalid types.
+- When trying to index arrays with non integers or when indexing non subscriptable objects.
+- When attempting to call a method on an object that does not have it defined.
+- When attempting to call a non-callable object.
+
+### Runtime errors
+
+Runtime errors are errors that can happen while executing code. These can either be:
+- thrown by builtin functions/methods in scenarios in which theyr signature and types are valid, but the passed values are not (e.g., from_hex("test")). 
+- thrown directly by the user through the ```error``` builtin function.
+
+These errors do not halt the program execution and ar valid values that can be manipulated.
+
+```harlock
+var err = error("test")
+print(err, type(err)) // prints "Runtime Error: test on line 1  -  Runtime Error"
+```
+
+### The ```error``` builtin function
+
+The ```error``` builtin function can be used to generate a runtime error value:
+
+```harlock
+var div = fun(x, y) {
+  if y == 0 {
+    ret error("attempting a division by zero!)
+  }
+  ret x/y
+}
+
+print(f(1, 1)) // prints '1'
+print(f(1, 0)) // prints the runtime error
+```
 
 ### The ```try``` keyword
 
-The ```try``` keyword can be used before a function/method call, and it changes the way the return values is processed.
+The ```try``` keyword can be used before a function/method call, and it changes the way a return value is processed when exiting a block statement.
 
 - If ```try``` is used within a function block, then the function/method call gets evaluated and, in case an error value gets returned, the function exits and that error gets returned.
   ```harlock
@@ -128,11 +175,11 @@ The ```try``` keyword can be used before a function/method call, and it changes 
   ```harlock
   var get_header = fun(file, offset, size) {
     var h = open(file, "hex")
-    if type(h) == "Error" {
+    if type(h) == "Runtime Error" {
       ret h
     }
     var contents = h.read_at(offset, size)
-    if type(h) == "Error" {
+    if type(h) == "Runtime Error" {
       ret h
     }
     ret contents
@@ -149,3 +196,16 @@ The ```try``` keyword can be used before a function/method call, and it changes 
   var e = try open(filename, "elf")
   print(e.sections())
   ```
+
+The ```try``` keyword can be used to intercept user errors too, in the same exact way as shown for errors thrown by builtin functions and methods:
+
+```harlock
+var div = fun(x, y) {
+  if y == 0 {
+    ret error("attempting a division by zero!)
+  }
+  ret x/y
+}
+
+try div(1, 0)
+```

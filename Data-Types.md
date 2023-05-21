@@ -5,6 +5,7 @@
 - [Arrays](#arrays)
 - [Maps](#maps)
 - [Sets](#sets)
+- [Errors](#errors)
 
 
 ## Basic types in harlock
@@ -16,6 +17,8 @@
 true                        # booleans
 [1, 2, 10]                  # arrays
 {key2: val2, key1: val1}    # maps
+set(1,2 10, 20)             # sets
+var err = error("error!")   # errors
 var ex = 12                 # variables
 // this is a comment        # comments
 ```
@@ -90,10 +93,24 @@ contains(m, "test")
 ```
 
 ## Sets
+
 ```harlock
 var s = set(1, 3, 5, 4)
 var s2 = set([1, 2, 4, 3, 4])
 s.add(10)
 s.remove(3)
 contains(s, 1)
+```
+
+## Errors
+
+```harlock
+var err = error("error!")
+var div = func(x, y) { 
+  if y == 0 {
+    ret err("division by zero")
+  } 
+  ret x/y
+}
+var res = try div(1, 0)
 ```

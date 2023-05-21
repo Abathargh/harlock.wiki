@@ -17,6 +17,8 @@ Builtins are divided into two categories:
 | [as\_bytes](#as_bytes) |
 | [contains](#contains)  |
 | [hash](#hash)          |
+| [int](#int)          |
+| [error](#error)          |
 
 # Builtin Functions
 
@@ -43,13 +45,16 @@ cafe0102
 ## from_hex
 ```from_hex(string) -> array```
 
-Converts a hex-string with no trailing '0x' to an array of bytes
+Converts a hex-string '0x' to an array of bytes
 
 **Usage:**
 
 
 ```harlock
 >>> from_hex("beefcafe") 
+[190, 239, 202, 254]
+>>> from_hex("0xbeefcafe") 
+>>> from_hex("0XBEEFCAFE") 
 [190, 239, 202, 254]
 >>> from_hex(hex([0xbe, 0xef, 0xca, 0xfe]))
 [190, 239, 202, 254]
@@ -200,6 +205,29 @@ Currently supported algorightms are:
 [3, 144, 88, 198, 242, 192, 203, 73, 44, 83, 59, 10, 77, 20, 239, 119, 204, 15, 120, 171, 204, 206, 213, 40, 125, 132, 161, 162, 1, 28, 251, 129]
 >>> hash([1, 2, 3], "md5")
 [82, 137, 223, 115, 125, 245, 115, 38, 252, 221, 34, 89, 122, 251, 31, 172]
+```
+
+## int
+```int(string) -> int```
+Converts a string representing an integer to an actual integer.
+
+**Usage:**
+
+```harlock
+>>> [int("12"), int("0xca"), int("0XCA")]
+[12, 202, 202]
+```
+
+## error
+```error(...any) -> error```
+
+Creates a custom error that can be used in code.
+
+**Usage:**
+
+```harlock
+>>> error("custom error!")
+Runtime Error: custom error! on line 1
 ```
 
 # `array` methods
