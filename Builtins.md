@@ -19,6 +19,7 @@ Builtins are divided into two categories:
 | [hash](#hash)          |
 | [int](#int)          |
 | [error](#error)          |
+| [as_array](#as_array)          |
 
 # Builtin Functions
 
@@ -228,6 +229,20 @@ Creates a custom error that can be used in code.
 ```harlock
 >>> error("custom error!")
 Runtime Error: custom error! on line 1
+```
+
+## as_array
+
+```as_array(int, int, string) -> array```
+
+Converts an integer to its representation as an array of bytes of specific size and endianness.
+**Usage:**
+
+```harlock
+>>> as_array(1234, 4, "little")
+[210, 4, 0, 0]
+>>> as_array(0xff, 8, "big")
+[0, 0, 0, 0, 0, 0, 0, 255]
 ```
 
 # `array` methods
