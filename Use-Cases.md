@@ -1,1 +1,2 @@
-TODO
+- [Harlock - A small language to handle hex and elf files](https://antima.it/en/harlock-a-small-language-to-handle-hex-and-elf-files/)
+- [Full application + bootloader harlock demo](https://github.com/Abathargh/avr-harlock-demo/)

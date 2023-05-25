@@ -1,4 +1,5 @@
 - [Download a binary](#download-a-binary)
+  - [Debian-like](#debian-like)
 - [Install without cloning](#install-without-cloning)
 - [Build from source](#build-from-source)
 
@@ -6,6 +7,19 @@
 
 You can download the latest pre-built binary for your architecture/os from 
 the [harlock release page](https://github.com/Abathargh/harlock/releases).
+
+Pre-built binaries are just statically linked single binaries; the preferred installation method is to just 
+download the binary and put it into a folder that is within your system $PATH.
+
+### Debian-like
+
+If you are on a Debian based system, you can install harlock through a .deb package that can be obtained from the release page.
+For example, to install harlock v0.4.1 on an amd64 system, you can do the following:
+
+```bash
+wget https://github.com/Abathargh/harlock/releases/download/v0.4.1/harlock_0.4-1_amd64.deb
+apt install ./harlock_0.4-1_amd64.deb
+```
 
 
 ## Install without cloning
