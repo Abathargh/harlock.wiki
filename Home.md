@@ -22,3 +22,5 @@ can then insert into your build pipeline.
 - The [Installation](https://github.com/Abathargh/harlock/wiki/Installation) page goes over the different ways that can be used to install the interpreter.
 - The [Language Constructs](https://github.com/Abathargh/harlock/wiki/Language-Constructs) section goes through the building blocks of the language.
 - The [Running a Program](https://github.com/Abathargh/harlock/wiki/Running-a-Program) page talks about the ways that the harlock tool can be used to run scripts.
+- The [Use Cases](https://github.com/Abathargh/harlock/wiki/Use-Cases) page contains material and examples related to real-world use cases.
+- The [Running a Program](https://github.com/Abathargh/harlock/wiki/Running-a-Program) 
