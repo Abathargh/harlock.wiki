@@ -42,9 +42,17 @@ if a * (2 - b) > c {
 }
 ```
 
+Notice that if/else statements are actually expression statements, so the following is valid:
+
+```harlock
+var input = 1
+var p = if input == 1 { "one" } else { "not one" }
+print(p) // prints "one"
+```
+
 ## Functions
 
-The harlock language does not offer a way to create custom datatypes. The only way for users to implement blocks that describe  custom behaviour is to define functions.
+The harlock language does not offer a way to create custom data types. The only way for users to implement blocks that describe  custom behavior is to define functions.
 
 A function is an object in and of itself -- harlock has functions as first-class citizens. This means that functions can be passed as parameters to other functions or they can be returned from another function.
 
@@ -61,10 +69,10 @@ var f = fun(x) {
 }
 ```
 
-Notice tha you can use the ```ret``` keyword to return from the function. Using the keyword followed by a value (e.g., ```ret 1```) returns that value to the caller. If no ```ret``` statement is found at the end of a function body, the last value gets returned:
+Notice that you can use the ```ret``` keyword to return from the function. Using the keyword followed by a value (e.g., ```ret 1```) returns that value to the caller. If no ```ret``` statement is found at the end of a function body, the last value gets returned:
 
 ```harlock
-var inc = func(x) {
+var inc = fun(x) {
   // This is equivalent to ret x+1
   x+1
 }
@@ -126,10 +134,10 @@ Evaluation error can be thrown in different scenarios:
 ### Runtime errors
 
 Runtime errors are errors that can happen while executing code. These can either be:
-- thrown by builtin functions/methods in scenarios in which theyr signature and types are valid, but the passed values are not (e.g., from_hex("test")). 
+- thrown by builtin functions/methods in scenarios in which their signature and types are valid, but the passed values are not (e.g., from_hex("test")). 
 - thrown directly by the user through the ```error``` builtin function.
 
-These errors do not halt the program execution and ar valid values that can be manipulated.
+These errors do not halt the program execution and are valid values that can be manipulated.
 
 ```harlock
 var err = error("test")
