@@ -32,9 +32,9 @@ Note that harlock fully supports UTF-8.
 
 ## Embed a script
 
-One cool thing (or at least I think it is!) you can do with the harlock tool is that you can actually embed the whole harlock runtime together with the scripts, and produce one single statically linked go binary that contains every dependency you need to run your script.
+One cool thing (or at least I think it is!) that you can do with the harlock tool is that you can actually embed the whole harlock runtime together with the scripts, and produce one single statically linked go binary that contains every dependency you need to run your script.
 
-This solves the problem of having to install an interpreter, having dependencies or access to the machine where you have to build eveything. Instead of having all of those issues, you just ship a single binary.
+This solves the problem of having to install an interpreter, having dependencies or access to the machine where you have to build everything. Instead of having all of those issues, you just ship a single binary.
 
 Running ```harlock -help``` reveals how to do it:
 
