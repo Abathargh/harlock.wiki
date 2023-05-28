@@ -236,6 +236,7 @@ Runtime Error: custom error! on line 1
 ```as_array(int, int, string) -> array```
 
 Converts an integer to its representation as an array of bytes of specific size and endianness.
+
 **Usage:**
 
 ```harlock
